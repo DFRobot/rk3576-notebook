@@ -1,0 +1,8 @@
+numpy
+matplotlib
+pillow
+opencv-python
+scipy
+ipywidgets
+jupyter
+# rknn_toolkit_lite2 + librkllmrt are provided by the board image

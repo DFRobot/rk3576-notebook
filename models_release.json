@@ -1,0 +1,49 @@
+{
+  "release_tag": "models-v1",
+  "comment": "GitHub Release assets for rk3576-notebook. Core=one tar; LLM/VLM=individual files used by demos 11/08.",
+  "groups": {
+    "core": {
+      "asset": "models-core.tar.gz",
+      "default": true,
+      "extract_to": ".",
+      "includes": [
+        "models/cnn/mobilenet_v1/mobilenet_v1.rknn",
+        "models/yolo/yolov5/yolov5s-640-640.rknn",
+        "models/yolo/yolov8/yolov8n.rknn",
+        "models/yolo_pose/yolov8n_pose.rknn",
+        "models/yolo_seg/yolov8s_seg.rknn",
+        "models/ocr/ppocrv4_det.rknn",
+        "models/ocr/ppocrv4_rec.rknn",
+        "models/clip/clip_images.rknn",
+        "models/clip/clip_text.rknn",
+        "models/asr/whisper_encoder_base_20s.rknn",
+        "models/asr/whisper_decoder_base_20s.rknn",
+        "models/tts/mms_tts_eng_encoder_200.rknn",
+        "models/tts/mms_tts_eng_decoder_200.rknn",
+        "ppocr_cjk.ttc"
+      ]
+    },
+    "llm": {
+      "default": true,
+      "files": [
+        {
+          "asset": "Qwen3-0.6B-rk3576-w4a16.rkllm",
+          "path": "models/llm/Qwen3-0.6B-rk3576-w4a16.rkllm"
+        }
+      ]
+    },
+    "vlm": {
+      "default": false,
+      "files": [
+        {
+          "asset": "qwen3-vl-2b_vision_rk3576.rknn",
+          "path": "models/vlm/qwen3-vl-2b_vision_rk3576.rknn"
+        },
+        {
+          "asset": "qwen3-vl-2b-instruct_w4a16_g128_rk3576.rkllm",
+          "path": "models/vlm/qwen3-vl-2b-instruct_w4a16_g128_rk3576.rkllm"
+        }
+      ]
+    }
+  }
+}

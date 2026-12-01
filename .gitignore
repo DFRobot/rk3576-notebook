@@ -1,0 +1,26 @@
+# Python / Jupyter
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.part
+
+# Large model binaries — fetch via download_models.sh / GitHub Release
+models/**/*.rknn
+models/**/*.rkllm
+models/**/*.bak
+models/**/*.onnx
+
+# Local build / convert / board packs (not part of the notebook repo)
+tmp/
+dist/
+rk1828-notebook-ref/
+
+# Accidental exports at repo root
+check*.onnx
+*.onnx
+
+# OS / editor
+.DS_Store
+*.swp
+*~
