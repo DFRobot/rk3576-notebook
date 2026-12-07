@@ -8,41 +8,38 @@ Interactive **Jupyter** demos for the **RK3576 onboard NPU**.
 
 - Inference uses official **rknn_toolkit_lite2** (`RKNNLite`) for `.rknn` models
 - LLM / VLM demos (`08`, `11`) use **librkllmrt** for `.rkllm`
-- NPU runtimes are **preinstalled in the board image**; users do not install them manually
-- Large model weights are **not** in Git; download them from GitHub Releases
+- **Notebooks / weights are not in the image** — clone this repo and fetch Release assets
+- **`rknn_toolkit_lite2` is installed by this repo** (`install_deps.sh` + `wheels/`); prefer image `librknnrt` when present
 
 Target: run notebooks on the board, pick sample media, measure NPU latency, and inspect outputs.
 
 ## Deploy this repository
 
-On the RK3576 board (or any machine that will host the files):
-
-```bash
-git clone git@github.com:DFRobot/rk3576-notebook.git
-cd rk3576-notebook
-```
-
-If you use HTTPS:
+On the RK3576 board:
 
 ```bash
 git clone https://github.com/DFRobot/rk3576-notebook.git
 cd rk3576-notebook
 ```
 
-## Environment setup (Python venv)
+## Environment setup
 
-Use a virtual environment so board system packages stay clean.
+One script creates `.venv`, installs `requirements.txt`, and installs the bundled **rknn_toolkit_lite2** wheel:
 
 ```bash
-python3 -m venv .venv
+bash install_deps.sh
 source .venv/bin/activate
-pip install -U pip
-pip install -r requirements.txt
 ```
 
-`rknn_toolkit_lite2` and `librkllmrt` come with the board image; only install this repo’s Python dependencies here.
+`librknnrt` (NPU) and **`librkllmrt` (LLM/VLM)** should both be **preinstalled in the board image** (`/usr/lib`).  
+On older images without `librkllmrt`:
 
-Deactivate later with `deactivate`.
+```bash
+bash install_runtime.sh           # repo runtime/ → /usr/lib (sudo)
+# or: bash install_runtime.sh --user   # load from ./runtime/
+```
+
+Board Bookworm should use **Python 3.11** (wheel is cp311 aarch64).
 
 ## Download models
 

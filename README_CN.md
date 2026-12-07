@@ -8,52 +8,47 @@
 
 - `.rknn` 推理使用官方 **rknn_toolkit_lite2**（`RKNNLite`）
 - LLM / VLM 示例（`08`、`11`）使用 **librkllmrt** 运行 `.rkllm`
-- NPU 相关运行时由 **板端镜像预装**，用户无需再手动安装
-- 大模型权重 **不进 Git**，从 GitHub Release 下载
+- **Notebook / 模型不进镜像**：从本仓库与 GitHub Release 下载
+- **`rknn_toolkit_lite2` 由本仓库安装脚本带上**（`wheels/`）；`librknnrt` 优先用镜像已有的 NPU 库
 
 目标：在板端跑通 Notebook，选择样例素材，查看 NPU 耗时与可视化结果。
 
 ## 部署
 
-在 RK3576 板端（或需要存放本仓库的机器）执行：
-
-```bash
-git clone git@github.com:DFRobot/rk3576-notebook.git
-cd rk3576-notebook
-```
-
-若使用 HTTPS：
+在 RK3576 板端执行：
 
 ```bash
 git clone https://github.com/DFRobot/rk3576-notebook.git
 cd rk3576-notebook
 ```
 
-## 环境安装（Python 虚拟环境）
+## 环境安装
 
-建议使用虚拟环境，避免污染系统 Python 包。
+一条命令创建 `.venv`、安装 `requirements.txt`，并装上仓库自带的 **rknn_toolkit_lite2** wheel：
 
 ```bash
-python3 -m venv .venv
+bash install_deps.sh
 source .venv/bin/activate
-pip install -U pip
-pip install -r requirements.txt
 ```
 
-`rknn_toolkit_lite2`、`librkllmrt` 等已随板端镜像提供，此处只需安装本仓库的 Python 依赖。
+`librknnrt`（片上 NPU）与 **`librkllmrt`（LLM/VLM）** 均应由 **板端镜像预装**（`/usr/lib`）。  
+若用的是旧镜像还没有 `librkllmrt`：
 
-退出虚拟环境：`deactivate`。
+```bash
+bash install_runtime.sh           # 仓库 runtime/ → /usr/lib（需 sudo）
+# 或：bash install_runtime.sh --user   # 从 ./runtime/ 加载
+```
+
+Bookworm 板端请用 **Python 3.11**（wheel 为 cp311 aarch64）。
 
 ## 模型下载
 
-权重通过 GitHub Release 分发（详见 [RELEASE.md](RELEASE.md)）。在仓库根目录执行：
+权重通过 GitHub Release 分发（详见 [RELEASE.md](RELEASE.md)）：
 
 ```bash
 bash download_models.sh          # 视觉/语音等 core + Qwen3-0.6B LLM
 bash download_models.sh --vlm    # 额外下载 Qwen3-VL-2B（跑 08_vlm 需要）
 ```
-
-常用选项：
 
 | 命令 | 内容 |
 |---|---|
@@ -69,15 +64,15 @@ bash download_models.sh --vlm    # 额外下载 Qwen3-VL-2B（跑 08_vlm 需要�
 
 ## 使用
 
-1. 激活虚拟环境：`source .venv/bin/activate`
-2. 在仓库根目录启动 Jupyter：
+1. `source .venv/bin/activate`
+2. 启动 Jupyter：
 
 ```bash
 bash start_jupyter.sh
 ```
 
-3. 同一局域网内用浏览器打开 `http://<板子IP>:8888`
-4. 打开某个 Notebook（`01` … `11`），自上而下运行单元格
+3. 浏览器打开 `http://<板子IP>:8888`
+4. 打开某个 Notebook（`01` … `11`），自上而下运行
 5. 有控件时选择模型 / 图片 / 音频等输入
 
 ### Notebook 一览

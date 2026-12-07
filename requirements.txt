@@ -5,4 +5,7 @@ opencv-python
 scipy
 ipywidgets
 jupyter
-# rknn_toolkit_lite2 + librkllmrt are provided by the board image
+# rknn_toolkit_lite2 deps (wheel itself is installed by install_deps.sh from wheels/)
+ruamel.yaml
+psutil
+# librknnrt / librkllmrt: prefer board image; optional bash install_deps.sh --runtime

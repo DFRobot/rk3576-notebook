@@ -99,8 +99,18 @@ class Rknn2Model:
             self.rknn.release()
             raise RuntimeError(f"init_runtime failed: {ret}")
 
-    def infer(self, inputs: Sequence[np.ndarray]) -> List[np.ndarray]:
-        outs = self.rknn.inference(inputs=list(inputs))
+    def infer(
+        self,
+        inputs: Sequence[np.ndarray],
+        data_format: Optional[Sequence[str]] = None,
+    ) -> List[np.ndarray]:
+        # Default NHWC for the usual vision uint8/float NHWC tensors in these notebooks.
+        if data_format is None:
+            data_format = ["nhwc"] * len(inputs)
+        outs = self.rknn.inference(
+            inputs=list(inputs),
+            data_format=list(data_format),
+        )
         if outs is None:
             raise RuntimeError("inference returned None")
         return outs
@@ -112,18 +122,19 @@ class Rknn2Model:
         warmup: int = 1,
         report: bool = True,
         name: Optional[str] = None,
+        data_format: Optional[Sequence[str]] = None,
     ) -> Tuple[List[np.ndarray], float]:
         """Run inference ``runs`` times after ``warmup``; return (last_outs, best_ms).
 
         When ``report`` is True, print a short latency summary (best / avg / FPS).
         """
         for _ in range(max(warmup, 0)):
-            self.infer(inputs)
+            self.infer(inputs, data_format=data_format)
         times: List[float] = []
         outs: List[np.ndarray] = []
         for _ in range(max(runs, 1)):
             t0 = time.perf_counter()
-            outs = self.infer(inputs)
+            outs = self.infer(inputs, data_format=data_format)
             times.append((time.perf_counter() - t0) * 1000.0)
         best = min(times) if times else float("inf")
         if report:
