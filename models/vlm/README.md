@@ -6,5 +6,5 @@
 | `qwen3-vl-2b-instruct_w4a16_g128_rk3576.rkllm` | Multimodal LLM |
 
 ```bash
-bash download_models.sh --vlm
+bash download_models.sh
 ```

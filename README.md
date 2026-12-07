@@ -46,21 +46,10 @@ Board Bookworm should use **Python 3.11** (wheel is cp311 aarch64).
 Weights ship via GitHub Release (see [RELEASE.md](RELEASE.md)). From the repo root:
 
 ```bash
-bash download_models.sh          # core vision/audio models + Qwen3-0.6B LLM
-bash download_models.sh --vlm    # also Qwen3-VL-2B (needed for 08_vlm)
+bash download_models.sh
 ```
 
-Useful options:
-
-| Command | What you get |
-|---|---|
-| `bash download_models.sh` | `models-core.tar.gz` + LLM (default demos) |
-| `bash download_models.sh --vlm` | default + VLM vision / instruct |
-| `bash download_models.sh --core-only` | core only |
-| `bash download_models.sh --llm-only` | LLM only |
-| `bash download_models.sh --vlm-only` | VLM only |
-
-Existing non-empty files are skipped. Optional env: `RK3576_GH_REPO`, `RK3576_GH_RELEASE`.
+One command downloads every weight (vision / audio / LLM / VLM). Existing non-empty files are skipped. Optional env: `RK3576_GH_REPO`, `RK3576_GH_RELEASE`.
 
 Board memory notes: [models/MEMORY_8GB.md](models/MEMORY_8GB.md).
 

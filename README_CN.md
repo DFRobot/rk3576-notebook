@@ -46,19 +46,10 @@ Bookworm 板端请用 **Python 3.11**（wheel 为 cp311 aarch64）。
 权重通过 GitHub Release 分发（详见 [RELEASE.md](RELEASE.md)）：
 
 ```bash
-bash download_models.sh          # 视觉/语音等 core + Qwen3-0.6B LLM
-bash download_models.sh --vlm    # 额外下载 Qwen3-VL-2B（跑 08_vlm 需要）
+bash download_models.sh
 ```
 
-| 命令 | 内容 |
-|---|---|
-| `bash download_models.sh` | `models-core.tar.gz` + LLM（默认演示） |
-| `bash download_models.sh --vlm` | 默认 + VLM vision / instruct |
-| `bash download_models.sh --core-only` | 仅 core |
-| `bash download_models.sh --llm-only` | 仅 LLM |
-| `bash download_models.sh --vlm-only` | 仅 VLM |
-
-本地已存在且非空的文件会跳过。可用环境变量：`RK3576_GH_REPO`、`RK3576_GH_RELEASE`。
+一次下载全部权重（视觉 / 语音 / LLM / VLM）。本地已存在且非空的文件会跳过。可用环境变量：`RK3576_GH_REPO`、`RK3576_GH_RELEASE`。
 
 板端内存说明见 [models/MEMORY_8GB.md](models/MEMORY_8GB.md)。
 

@@ -133,16 +133,16 @@ def ensure_github_groups(
     tag: Optional[str] = None,
     quiet: bool = False,
 ) -> Tuple[int, int]:
-    """Download selected groups from GitHub Release into repo paths.
+    """Download model groups from GitHub Release into repo paths.
 
-    groups: subset of ``core`` / ``llm`` / ``vlm``. Default = manifest defaults.
+    groups: subset of ``core`` / ``llm`` / ``vlm``. Default = every group.
     """
     manifest = _load_manifest()
     repo = repo or GH_REPO
     tag = tag or os.environ.get("RK3576_GH_RELEASE") or manifest["release_tag"]
     all_groups = manifest["groups"]
     if groups is None:
-        groups = [name for name, g in all_groups.items() if g.get("default")]
+        groups = list(all_groups)
     else:
         groups = list(groups)
 

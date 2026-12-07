@@ -33,7 +33,7 @@
       ]
     },
     "vlm": {
-      "default": false,
+      "default": true,
       "files": [
         {
           "asset": "qwen3-vl-2b_vision_rk3576.rknn",
